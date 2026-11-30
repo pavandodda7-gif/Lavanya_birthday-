@@ -1,0 +1,1 @@
+<div class="portrait"><img src="Lavanya.jpg" alt="Lavanya" /></div>
