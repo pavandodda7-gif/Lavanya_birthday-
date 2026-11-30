@@ -1,90 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Happy Birthday, Lavany 💗</title>
-  <style>
-    :root{--rose:#ff6f91;--plum:#6b315f;--cream:#fff7f8}
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:#542c4b;background:radial-gradient(circle at 15% 15%,#ffe0e9 0,transparent 32%),radial-gradient(circle at 85% 85%,#eadcf8 0,transparent 35%),linear-gradient(135deg,#fffafc,#fff0f4);overflow-x:hidden}
-    main{min-height:100vh;display:grid;place-items:center;padding:28px 16px;position:relative}
-    .card{width:min(680px,100%);text-align:center;padding:clamp(28px,7vw,58px) clamp(22px,6vw,54px);border:1px solid #ffffffc9;border-radius:30px;background:#ffffffb8;box-shadow:0 24px 80px #9b547329;backdrop-filter:blur(12px);position:relative;z-index:2}
-    .portrait{width:min(280px,72vw);aspect-ratio:3/4;margin:22px auto 20px;padding:8px;border-radius:24px;background:linear-gradient(145deg,#fff,#ffd0de);box-shadow:0 18px 45px #a7597238;transform:rotate(-1deg)}
-    .portrait img{width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:18px;display:block}
-    .eyebrow{font:600 11px/1.4 Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#bd6686}
-    h1{font-size:clamp(42px,10vw,76px);line-height:1;margin:18px 0 12px;color:#873d68;font-weight:normal}
-    h1 span{color:#ed6b91}
-    .subtitle{font:14px Arial,sans-serif;letter-spacing:2px;color:#a15c7e;text-transform:uppercase}
-    .flower{font-size:38px;margin:18px 0 12px;filter:drop-shadow(0 5px 8px #e9a6bb66)}
-    .message{font-size:clamp(17px,3.5vw,21px);line-height:1.8;max-width:510px;margin:22px auto;color:#68445c}
-    button{border:0;border-radius:999px;padding:15px 27px;background:linear-gradient(120deg,#ed7197,#a96ac0);color:white;font:600 14px Arial,sans-serif;letter-spacing:.5px;box-shadow:0 10px 24px #d77ca64d;cursor:pointer;transition:.25s ease}
-    button:hover{transform:translateY(-2px);box-shadow:0 14px 28px #d77ca466}
-    button:disabled{cursor:default;opacity:.9}
-    #surprise{display:none;margin:24px auto 0;padding:20px;border-radius:18px;background:#fff1f5;border:1px solid #f7cfdd;font-size:19px;line-height:1.7;animation:rise .7s ease both}
-    .love-letter{text-align:left;margin:0 auto;max-width:520px}
-    .love-letter p{margin:0 0 16px}
-    .love-question{font-weight:bold;color:#873d68}
-    .love-signature{text-align:right;font-style:italic;color:#a45c7d}
-    audio{display:block;width:min(420px,100%);margin:24px auto 0}
-    .signature{margin-top:28px;font:italic 17px Georgia,serif;color:#a45c7d}
-    .heart{position:fixed;bottom:-30px;color:#ed8baa;opacity:.55;animation:float 10s linear infinite;z-index:1;pointer-events:none}
-    @keyframes float{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
-    @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-    @media(max-width:480px){#surprise{font-size:17px;padding:16px}.love-letter{text-align:left}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Lavany 💗</title>
+<style>
+:root{--rose:#ff6f91;--plum:#6b315f;--cream:#fff7f8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:#542c4b;background:radial-gradient(circle at 15% 15%,#ffe0e9 0,transparent 32%),radial-gradient(circle at 85% 85%,#eadcf8 0,transparent 35%),linear-gradient(135deg,#fffafc,#fff0f4);overflow-x:hidden}
+main{min-height:100vh;display:grid;place-items:center;padding:28px 16px;position:relative}
+.card{width:min(680px,100%);text-align:center;padding:clamp(28px,7vw,58px) clamp(22px,6vw,54px);border:1px solid #ffffffc9;border-radius:30px;background:#ffffffb8;box-shadow:0 24px 80px #9b547329;backdrop-filter:blur(12px);position:relative;z-index:2}
+.portrait-wrap{position:relative;width:min(420px,88vw);margin:26px auto}
+.portrait{width:100%;aspect-ratio:4/5;padding:8px;border-radius:28px;background:linear-gradient(145deg,#fff,#ffd0de);box-shadow:0 18px 45px #a7597238}
+.portrait img{width:100%;height:100%;object-fit:contain;object-position:center;border-radius:21px;display:block;background:#fff}
+.sparks{position:absolute;top:50%;width:74px;height:180px;transform:translateY(-50%);pointer-events:none;z-index:3}
+.sparks.left{left:-58px}.sparks.right{right:-58px}
+.spark{position:absolute;font-size:28px;filter:drop-shadow(0 5px 8px #e7a5ba88);animation:twinkle 1.8s ease-in-out infinite alternate}
+.spark:nth-child(1){left:10px;top:12px}.spark:nth-child(2){right:6px;top:50px;font-size:38px;animation-delay:.4s}.spark:nth-child(3){left:18px;bottom:20px;font-size:22px;animation-delay:.8s}.spark:nth-child(4){right:18px;bottom:2px;font-size:30px;animation-delay:1.1s}
+.right .spark:nth-child(1){left:auto;right:10px}.right .spark:nth-child(2){right:auto;left:6px}.right .spark:nth-child(3){left:auto;right:18px}.right .spark:nth-child(4){right:auto;left:18px}
+.eyebrow{font:600 11px/1.4 Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#bd6686}
+h1{font-size:clamp(42px,10vw,76px);line-height:1;margin:18px 0 12px;color:#873d68;font-weight:normal}h1 span{color:#ed6b91}
+.subtitle{font:14px Arial,sans-serif;letter-spacing:2px;color:#a15c7e;text-transform:uppercase}
+.flower{font-size:38px;margin:18px 0 12px;filter:drop-shadow(0 5px 8px #e9a6bb66)}
+.message{font-size:clamp(17px,3.5vw,21px);line-height:1.8;max-width:510px;margin:22px auto;color:#68445c}
+button{border:0;border-radius:999px;padding:15px 27px;background:linear-gradient(120deg,#ed7197,#a96ac0);color:white;font:600 14px Arial,sans-serif;letter-spacing:.5px;box-shadow:0 10px 24px #d77ca64d;cursor:pointer;transition:.25s ease}
+button:hover{transform:translateY(-2px);box-shadow:0 14px 28px #d77ca466}button:disabled{cursor:default;opacity:.9}
+#surprise{display:none;margin:24px auto 0;padding:20px;border-radius:18px;background:#fff1f5;border:1px solid #f7cfdd;font-size:19px;line-height:1.7;animation:rise .7s ease both}
+.love-letter{text-align:left;margin:0 auto;max-width:520px}.love-letter p{margin:0 0 16px}.love-question{font-weight:bold;color:#873d68}.love-signature{text-align:right;font-style:italic;color:#a45c7d}
+#birthdaySong{display:block;width:min(420px,100%);margin:24px auto 0}.signature{margin-top:28px;font:italic 17px Georgia,serif;color:#a45c7d}
+.heart{position:fixed;bottom:-30px;color:#ed8baa;opacity:.55;animation:float 10s linear infinite;z-index:1;pointer-events:none}
+@keyframes float{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes twinkle{from{transform:scale(.75) rotate(-8deg);opacity:.55}to{transform:scale(1.18) rotate(8deg);opacity:1}}
+@media(max-width:600px){.sparks{width:46px;height:140px}.sparks.left{left:-34px}.sparks.right{right:-34px}.spark{font-size:21px}.portrait-wrap{width:min(340px,82vw)}}
+@media(max-width:480px){.sparks.left{left:-24px}.sparks.right{right:-24px}.spark{font-size:18px}#surprise{font-size:17px;padding:16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <main>
-    <section class="card">
-      <div class="eyebrow">A little celebration, just for you</div>
-      <div class="flower">🌷 ✨ 🌷</div>
-      <div class="subtitle">Today is all about you</div>
-      <h1>Happy Birthday,<br><span>Lavany!</span></h1>
-
-      <figure class="portrait">
-        <img src="Lavanya.jpg.JPG" alt="Lavanya smiling in a red dress">
-      </figure>
-
-      <p class="message">May your day be wrapped in love, filled with laughter, and sprinkled with all the little things that make you smile. You deserve beautiful moments today and always. 💗</p>
-      <button id="reveal" type="button">Open your little surprise 💌</button>
-
-      <div id="surprise">
-        <div class="love-letter">
-          <p><strong>Lavanya… ❤️</strong></p>
-          <p>I don't know when you became such an important part of my thoughts, but somewhere along the way, you became someone very special to me.</p>
-          <p>Whenever I talk to you, I feel happy. Even a small conversation with you can make my entire day better.</p>
-          <p>I don't promise to be perfect, but I promise to be genuine, to respect you, to understand you, and to stand beside you through every situation.</p>
-          <p>I don't know what the future has planned for us, but I would love to make beautiful memories with you.</p>
-          <p class="love-question">Lavanya, will you give me a chance to be more than just a friend in your life? Will you be mine? ❤️😘</p>
-          <p class="love-signature">With love,<br>Pavan ❤️</p>
-        </div>
-        <audio id="birthdaySong" controls loop preload="metadata">
-          <source src="darling_telugu.mp3" type="audio/mpeg">
-          Your browser does not support the audio player.
-        </audio>
-      </div>
-      <div class="signature">With warmest wishes and lots of love ♡</div>
-    </section>
-  </main>
-
-  <script>
-    const revealButton=document.getElementById('reveal');
-    const surprise=document.getElementById('surprise');
-    const song=document.getElementById('birthdaySong');
-    revealButton.addEventListener('click',async function(){
-      surprise.style.display='block';
-      this.textContent='A little love, just for you 💗';
-      this.disabled=true;
-      try{await song.play()}catch(error){/* Controls remain available if autoplay is blocked. */}
-    });
-    for(let i=0;i<18;i++){
-      const h=document.createElement('span');h.className='heart';h.textContent=['♡','♥','✧'][i%3];
-      h.style.left=(Math.random()*100)+'%';h.style.animationDelay=(Math.random()*9)+'s';
-      h.style.animationDuration=(8+Math.random()*8)+'s';h.style.fontSize=(14+Math.random()*22)+'px';
-      document.body.appendChild(h);
-    }
-  </script>
+<main>
+<section class="card">
+<div class="eyebrow">A little celebration, just for you</div>
+<div class="flower">🌷 ✨ 🌷</div>
+<div class="subtitle">Today is all about you</div>
+<h1>Happy Birthday,<br><span>Lavany!</span></h1>
+<div class="portrait-wrap">
+  <div class="sparks left" aria-hidden="true"><span class="spark">✨</span><span class="spark">🎊</span><span class="spark">⭐</span><span class="spark">💫</span></div>
+  <figure class="portrait"><img src="Lavanya.jpg.JPG" alt="Lavanya smiling in a red dress"></figure>
+  <div class="sparks right" aria-hidden="true"><span class="spark">✨</span><span class="spark">🎊</span><span class="spark">⭐</span><span class="spark">💫</span></div>
+</div>
+<p class="message">May your day be wrapped in love, filled with laughter, and sprinkled with all the little things that make you smile. You deserve beautiful moments today and always. 💗</p>
+<button id="reveal" type="button">Open your little surprise 💌</button>
+<div id="surprise">
+<div class="love-letter">
+<p><strong>Lavanya… ❤️</strong></p>
+<p>I don't know when you became such an important part of my thoughts, but somewhere along the way, you became someone very special to me.</p>
+<p>Whenever I talk to you, I feel happy. Even a small conversation with you can make my entire day better.</p>
+<p>I don't promise to be perfect, but I promise to be genuine, to respect you, to understand you, and to stand beside you through every situation.</p>
+<p>I don't know what the future has planned for us, but I would love to make beautiful memories with you.</p>
+<p class="love-question">Lavanya, will you give me a chance to be more than just a friend in your life? Will you be mine? ❤️😘</p>
+<p class="love-signature">With love,<br>Pavan ❤️</p>
+</div>
+<audio id="birthdaySong" controls loop preload="metadata"><source src="darling_telugu.mp3" type="audio/mpeg">Your browser does not support the audio player.</audio>
+</div>
+<div class="signature">With warmest wishes and lots of love ♡</div>
+</section>
+</main>
+<script>
+const revealButton=document.getElementById('reveal');const surprise=document.getElementById('surprise');const song=document.getElementById('birthdaySong');
+revealButton.addEventListener('click',async function(){surprise.style.display='block';this.textContent='A little love, just for you 💗';this.disabled=true;try{await song.play()}catch(error){}});
+for(let i=0;i<18;i++){const h=document.createElement('span');h.className='heart';h.textContent=['♡','♥','✧'][i%3];h.style.left=(Math.random()*100)+'%';h.style.animationDelay=(Math.random()*9)+'s';h.style.animationDuration=(8+Math.random()*8)+'s';h.style.fontSize=(14+Math.random()*22)+'px';document.body.appendChild(h)}
+</script>
 </body>
 </html>
