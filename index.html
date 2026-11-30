@@ -3,250 +3,360 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Happy Birthday, Lavanya 💗</title>
+  <meta name="theme-color" content="#24152f">
+  <title>For Lavanya — Happy Birthday 💗</title>
   <style>
     :root {
-      --pink: #ff7aa8;
-      --deep-pink: #b83f75;
-      --purple: #70469a;
-      --cream: #fffafd;
+      color-scheme: dark;
+      --ink: #fff8f6;
+      --muted: #d7c5d5;
+      --rose: #ff91ad;
+      --gold: #f7d99a;
+      --glass: rgba(255,255,255,.075);
     }
 
     * { box-sizing: border-box; }
 
     body {
-      margin: 0;
       min-height: 100vh;
+      margin: 0;
       overflow-x: hidden;
-      color: #57304a;
-      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background:
-        radial-gradient(circle at 15% 20%, #ffe0ec 0, transparent 30%),
-        radial-gradient(circle at 85% 80%, #eadcff 0, transparent 32%),
-        linear-gradient(135deg, #fff8fb, #f9eef9);
+        radial-gradient(ellipse at 12% 12%, rgba(196,83,133,.34), transparent 34rem),
+        radial-gradient(ellipse at 90% 86%, rgba(103,71,160,.4), transparent 36rem),
+        linear-gradient(135deg, #1d1429, #30203d 55%, #1b172d);
+    }
+
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      content: "";
+      pointer-events: none;
+      opacity: .25;
+      background-image: radial-gradient(rgba(255,255,255,.72) .7px, transparent .7px);
+      background-size:  thirty 30px;
+      background-size: 30px 30px;
+      mask-image: linear-gradient(to bottom, black, transparent 90%);
     }
 
     main {
-      min-height: 100vh;
+      position: relative;
+      z-index: 1;
       display: grid;
+      min-height: 100vh;
       place-items: center;
-      padding: 32px 16px;
+      padding: 38px 20px;
     }
 
     .card {
-      position: relative;
-      z-index: 2;
-      width: min(720px, 100%);
-      padding: clamp(28px, 7vw, 58px);
-      text-align: center;
-      border: 1px solid rgba(255,255,255,.9);
-      border-radius: 32px;
-      background: rgba(255,255,255,.82);
-      box-shadow: 0 24px 70px rgba(132,65,105,.22);
-      backdrop-filter: blur(12px);
+      width: min(1050px, 100%);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.17);
+      border-radius: 30px;
+      background: rgba(31,22,42,.76);
+      box-shadow: 0 32px 100px rgba(0,0,0,.4), inset 0 1px rgba(255,255,255,.1);
+      backdrop-filter: blur(18px);
     }
 
-    .eyebrow {
-      color: var(--deep-pink);
-      font: 700 12px/1.4 Arial, sans-serif;
-      letter-spacing: 4px;
+    .topline {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 19px 24px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .24em;
+      text-align: center;
       text-transform: uppercase;
     }
 
-    .flowers { font-size: 38px; margin: 14px 0; }
+    .topline::before, .topline::after {
+      width: 30px;
+      height: 1px;
+      content: "";
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+
+    .topline::after { transform: rotate(180deg); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+      align-items: center;
+      gap: clamp(30px, 6vw, 72px);
+      padding: clamp(28px, 6vw, 70px);
+    }
+
+    .photo-side { position: relative; }
+
+    .photo-frame {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      max-height: 560px;
+      padding: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 24px;
+      background: linear-gradient(145deg, #ffe9ec, #eac6df 52%, #d7c5f4);
+      box-shadow: 0 24px 60px rgba(0,0,0,.32);
+      transform: rotate(-2deg);
+    }
+
+    .photo-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      background: #fff;
+      object-fit: contain;
+    }
+
+    .photo-caption {
+      position: absolute;
+      right: -13px;
+      bottom: 24px;
+      padding: 12px 17px;
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 999px;
+      color: #382438;
+      background: #fff8ed;
+      box-shadow: 0 10px 24px rgba(0,0,0,.2);
+      font-family: Georgia, serif;
+      font-size: 14px;
+      transform: rotate(3deg);
+    }
+
+    .copy { text-align: left; }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--rose);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
 
     h1 {
-      margin: 10px 0 12px;
-      color: #7e315f;
-      font-size: clamp(42px, 10vw, 76px);
-      line-height: 1;
-      font-weight: normal;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(47px, 7vw, 78px);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: .98;
     }
 
     h1 span {
-      color: var(--pink);
-      text-shadow: 0 8px 24px rgba(255,122,168,.24);
-    }
-
-    .subtitle {
-      color: #9b5a79;
-      font: 14px Arial, sans-serif;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .portrait {
-      width: min(390px, 86vw);
-      aspect-ratio: 4 / 5;
-      margin: 26px auto;
-      padding: 8px;
-      border-radius: 28px;
-      background: linear-gradient(145deg, #fff, #ffd4e3);
-      box-shadow: 0 18px 45px rgba(151,74,112,.30);
-    }
-
-    .portrait img {
-      width: 100%;
-      height: 100%;
       display: block;
-      object-fit: contain;
-      border-radius: 21px;
-      background: white;
-    }
-
-    .message {
-      max-width: 540px;
-      margin: 20px auto;
-      font-size: clamp(17px, 3.5vw, 20px);
-      line-height: 1.8;
-    }
-
-    button {
-      border: 0;
-      border-radius: 999px;
-      padding: 16px 28px;
-      color: white;
-      background: linear-gradient(120deg, #ed7197, #9d62bd);
-      box-shadow: 0 12px 28px rgba(199,92,148,.35);
-      font: 700 14px Arial, sans-serif;
-      cursor: pointer;
-      transition: .25s ease;
-    }
-
-    button:hover {
-      transform: translateY(-3px) scale(1.02);
-    }
-
-    button:disabled {
-      cursor: default;
-      opacity: .9;
-    }
-
-    #surprise {
-      display: none;
-      max-width: 540px;
-      margin: 24px auto 0;
-      padding: 24px;
-      text-align: left;
-      border: 1px solid #f5cada;
-      border-radius: 20px;
-      background: #fff3f7;
-      line-height: 1.75;
-      animation: reveal .7s ease both;
-    }
-
-    #surprise p { margin: 0 0 15px; }
-
-    .question {
-      color: #873d68;
-      font-weight: bold;
-    }
-
-    .signature {
-      text-align: right;
-      color: #a45c7d;
+      margin-top: 9px;
+      color: var(--rose);
       font-style: italic;
     }
 
-    audio {
-      width: 100%;
-      margin-top: 10px;
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 25px 0 19px;
+      color: var(--gold);
+      font-size: 15px;
     }
 
-    .floating {
+    .divider::before {
+      width: 54px;
+      height: 1px;
+      content: "";
+      background: linear-gradient(90deg, var(--rose), transparent);
+    }
+
+    .message {
+      max-width: 470px;
+      margin: 0;
+      color: var(--muted);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(17px, 2vw, 20px);
+      line-height: 1.8;
+    }
+
+    .wish {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 23px 0 25px;
+      padding: 10px 14px;
+      border: 1px solid rgba(247,217,154,.25);
+      border-radius: 999px;
+      color: #f7dfb4;
+      background: rgba(247,217,154,.08);
+      font-size: 12px;
+      letter-spacing: .04em;
+    }
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 0 23px;
+      border: 0;
+      border-radius: 999px;
+      color: #351d32;
+      background: linear-gradient(110deg, #ffd79b, #ff9db7 70%, #e8a9db);
+      box-shadow: 0 12px 30px rgba(255,145,173,.22);
+      font: 750 14px/1 ui-sans-serif, system-ui, sans-serif;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    button:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(255,145,173,.34); }
+    button:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+    button:disabled { cursor: default; }
+
+    #surprise {
+      display: none;
+      margin-top: 23px;
+      padding: 21px;
+      border: 1px solid rgba(255,145,173,.27);
+      border-radius: 18px;
+      background: rgba(255,145,173,.08);
+      animation: rise .55s ease both;
+    }
+
+    #surprise p {
+      margin: 0 0 13px;
+      color: #f2e5ed;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    #surprise p:first-child { color: #ffb1c2; font-size: 20px; }
+    #surprise .question { color: #ffe0aa; font-weight: 700; }
+    #surprise .signature { margin-bottom: 0; color: #ffb1c2; text-align: right; font-style: italic; }
+    audio { display: block; width: 100%; margin-top: 17px; }
+
+    .footer {
+      padding: 0 24px 25px;
+      color: rgba(255,255,255,.5);
+      font-family: Georgia, serif;
+      font-size: 13px;
+      font-style: italic;
+      text-align: center;
+    }
+
+    .sparkle {
       position: fixed;
-      bottom: -40px;
-      z-index: 1;
-      color: #ed8baa;
-      opacity: .48;
+      z-index: 2;
+      bottom: -30px;
+      color: var(--rose);
+      opacity: .7;
       pointer-events: none;
-      animation: float 11s linear infinite;
+      animation: float-up linear forwards;
     }
 
-    @keyframes float {
-      to {
-        transform: translateY(-115vh) rotate(35deg);
-        opacity: 0;
-      }
+    @keyframes float-up {
+      to { transform: translateY(-115vh) rotate(25deg); opacity: 0; }
     }
-
-    @keyframes reveal {
-      from { opacity: 0; transform: translateY(15px); }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    @media (max-width: 480px) {
-      .card { border-radius: 24px; }
-      #surprise { padding: 18px; }
+    @media (max-width: 720px) {
+      main { padding: 18px 12px; }
+      .card { border-radius: 23px; }
+      .layout { grid-template-columns: 1fr; gap: 35px; padding: 30px clamp(22px, 7vw, 42px) 36px; }
+      .photo-side { width: min(340px, 85%); margin: 0 auto; }
+      .photo-frame { max-height: 440px; }
+      .copy { text-align: center; }
+      .message { margin-inline: auto; }
+      .divider { justify-content: center; }
+      .divider::before { background: linear-gradient(90deg, transparent, var(--rose)); }
+      .photo-caption { right: -18px; }
+      .wish { margin-bottom: 21px; }
+    }
+
+    @media (max-width: 420px) {
+      .topline { font-size: 9px; letter-spacing: .17em; }
+      h1 { font-size: clamp(45px, 14vw, 60px); }
+      .photo-side { width: 88%; }
+      #surprise { padding: 17px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-      }
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
   <main>
-    <section class="card">
-      <div class="eyebrow">A little celebration, just for you</div>
-      <div class="flowers">🌷 ✨ 🌷</div>
-      <div class="subtitle">Today is all about you</div>
+    <article class="card">
+      <div class="topline">A celebration made just for you</div>
+      <div class="layout">
+        <div class="photo-side">
+          <figure class="photo-frame">
+            <img src="Lavanya.jpg.JPG" alt="Lavanya smiling in a red dress">
+          </figure>
+          <div class="photo-caption">Today, you are the star ✨</div>
+        </div>
 
-      <h1>Happy Birthday,<br><span>Lavanya!</span></h1>
+        <section class="copy" aria-labelledby="birthday-title">
+          <p class="eyebrow">A little note for someone wonderful</p>
+          <h1 id="birthday-title">Happy<br>Birthday,<span>Lavanya!</span></h1>
+          <div class="divider" aria-hidden="true">✦ &nbsp; ✦ &nbsp; ✦</div>
+          <p class="message">May your day be wrapped in love, filled with laughter, and sprinkled with all the little things that make you smile. You deserve beautiful moments today and always. 💗</p>
+          <div class="wish">🎂 &nbsp; Make a wish. This day is yours.</div>
+          <div><button id="reveal" type="button"><span aria-hidden="true">💌</span> Open your little surprise</button></div>
 
-      <figure class="portrait">
-        <img src="Lavanya.jpg.JPG" alt="Lavanya smiling in a red dress">
-      </figure>
-
-      <p class="message">
-        May your day be wrapped in love, filled with laughter, and sprinkled
-        with all the little things that make you smile. You deserve beautiful
-        moments today and always. 💗
-      </p>
-
-      <button id="reveal" type="button">Open your little surprise 💌</button>
-
-      <div id="surprise">
-        <p><strong>Lavanya… ❤️</strong></p>
-        <p>I don't know when you became such an important part of my thoughts, but somewhere along the way, you became someone very special to me.</p>
-        <p>Whenever I talk to you, I feel happy. Even a small conversation with you can make my entire day better.</p>
-        <p>I don't promise to be perfect, but I promise to be genuine, to respect you, to understand you, and to stand beside you through every situation.</p>
-        <p>I don't know what the future has planned for us, but I would love to make beautiful memories with you.</p>
-        <p class="question">Lavanya, will you give me a chance to be more than just a friend in your life? Will you be mine? ❤️😘</p>
-        <p class="signature">With love,<br>Pavan ❤️</p>
-        <audio controls loop preload="metadata">
-          <source src="darling_telugu.mp3" type="audio/mpeg">
-        </audio>
+          <div id="surprise" aria-live="polite">
+            <p><strong>Lavanya… ❤️</strong></p>
+            <p>I don't know when you became such an important part of my thoughts, but somewhere along the way, you became someone very special to me.</p>
+            <p>Whenever I talk to you, I feel happy. Even a small conversation with you can make my entire day better.</p>
+            <p>I don't promise to be perfect, but I promise to be genuine, to respect you, to understand you, and to stand beside you through every situation.</p>
+            <p>I don't know what the future has planned for us, but I would love to make beautiful memories with you.</p>
+            <p class="question">Lavanya, will you give me a chance to be more than just a friend in your life? Will you be mine? ❤️😘</p>
+            <p class="signature">With love,<br>Pavan ❤️</p>
+            <audio id="birthdaySong" controls loop preload="metadata">
+              <source src="darling_telugu.mp3" type="audio/mpeg">
+              Your browser does not support the audio player.
+            </audio>
+          </div>
+        </section>
       </div>
-    </section>
+      <div class="footer">Made with love, just for you ♡</div>
+    </article>
   </main>
 
   <script>
     const revealButton = document.getElementById("reveal");
     const surprise = document.getElementById("surprise");
+    const song = document.getElementById("birthdaySong");
 
     revealButton.addEventListener("click", async () => {
       surprise.style.display = "block";
-      revealButton.textContent = "A little love, just for you 💗";
+      revealButton.innerHTML = "<span aria-hidden=\"true\">💗</span> A little love, just for you";
       revealButton.disabled = true;
       surprise.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      try { await song.play(); } catch (error) { /* The visitor can start the song with the player. */ }
 
-      const song = surprise.querySelector("audio");
-      try { await song.play(); } catch (error) {}
+      for (let i = 0; i < 24; i++) {
+        const sparkle = document.createElement("span");
+        sparkle.className = "sparkle";
+        sparkle.textContent = ["♡", "✦", "♥", "✨"][i % 4];
+        sparkle.style.left = `${Math.random() * 100}%`;
+        sparkle.style.fontSize = `${14 + Math.random() * 22}px`;
+        sparkle.style.animationDuration = `${4 + Math.random() * 5}s`;
+        document.body.appendChild(sparkle);
+        sparkle.addEventListener("animationend", () => sparkle.remove());
+      }
     });
-
-    for (let i = 0; i < 18; i++) {
-      const heart = document.createElement("span");
-      heart.className = "floating";
-      heart.textContent = ["♡", "♥", "✧"][i % 3];
-      heart.style.left = `${Math.random() * 100}%`;
-      heart.style.animationDelay = `${Math.random() * 9}s`;
-      heart.style.fontSize = `${16 + Math.random() * 24}px`;
-      document.body.appendChild(heart);
-    }
   </script>
 </body>
 </html>
